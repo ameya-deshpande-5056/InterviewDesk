@@ -39,14 +39,14 @@ The Domain project knows nothing about databases or HTTP. Application coordinate
 ## Milestones
 
 1. Solution foundation and architecture — complete.
-2. Domain model and C# fundamentals.
+2. Domain model and C# fundamentals — complete.
 3. EF Core, SQL Server, repository, service layer, CRUD, pagination, and concurrency.
 4. JWT, authorization, middleware, validation, Swagger, versioning, upload, and CORS.
 5. Angular shell, routing, authentication, guards, interceptor, and RxJS state.
 6. Ticket UI, reactive forms, performance, HTML/CSS, and error handling.
 7. SQL interview lab, Azure deployment design, Git workflows, coding round, and behavioral answers.
 
-Detailed work stops after each milestone as requested. Continue with Milestone 2 only after reviewing [Milestone 1](docs/MILESTONE_01.md).
+Detailed work stops after each milestone as requested. Review [Milestone 1](docs/MILESTONE_01.md) and [Milestone 2](docs/MILESTONE_02.md).
 
 ## Run Milestone 1
 
