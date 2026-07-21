@@ -80,6 +80,20 @@ public sealed class Ticket : Entity
         UpdatedAtUtc = Guard.UtcNotBefore(assignedAtUtc, UpdatedAtUtc, nameof(assignedAtUtc));
     }
 
+    public void UpdateDetails(
+        string? title,
+        string? description,
+        TicketPriority priority,
+        Guid categoryId,
+        DateTimeOffset updatedAtUtc)
+    {
+        Title = Guard.Required(title, nameof(title), TitleMaxLength);
+        Description = Guard.Required(description, nameof(description), DescriptionMaxLength);
+        Priority = Guard.Defined(priority, nameof(priority));
+        CategoryId = Guard.NotEmpty(categoryId, nameof(categoryId));
+        UpdatedAtUtc = Guard.UtcNotBefore(updatedAtUtc, UpdatedAtUtc, nameof(updatedAtUtc));
+    }
+
     public TicketComment AddComment(Guid authorId, string? body, DateTimeOffset createdAtUtc)
     {
         var commentTime = Guard.UtcNotBefore(createdAtUtc, UpdatedAtUtc, nameof(createdAtUtc));
