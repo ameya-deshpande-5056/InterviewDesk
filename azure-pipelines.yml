@@ -1,0 +1,50 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: windows-latest
+
+steps:
+  - checkout: self
+
+  - task: UseDotNet@2
+    displayName: Use .NET 9 SDK
+    inputs:
+      packageType: sdk
+      version: 9.0.x
+
+  - task: NodeTool@0
+    displayName: Use Node 24.18
+    inputs:
+      versionSpec: 24.18.0
+
+  - script: dotnet restore InterviewDesk.slnx
+    displayName: Restore backend
+
+  - script: dotnet build InterviewDesk.slnx --configuration Release --no-restore
+    displayName: Build backend
+
+  - script: dotnet publish src/InterviewDesk.Api/InterviewDesk.Api.csproj --configuration Release --no-build --output $(Build.ArtifactStagingDirectory)/api
+    displayName: Publish API
+
+  - script: npm ci
+    displayName: Restore frontend
+    workingDirectory: frontend
+
+  - script: npm run build
+    displayName: Build frontend
+    workingDirectory: frontend
+
+  - task: PublishPipelineArtifact@1
+    displayName: Publish API artifact
+    inputs:
+      targetPath: $(Build.ArtifactStagingDirectory)/api
+      artifact: api
+
+  - task: PublishPipelineArtifact@1
+    displayName: Publish Angular artifact
+    inputs:
+      targetPath: frontend/dist/frontend/browser
+      artifact: angular
