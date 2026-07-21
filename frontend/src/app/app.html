@@ -4,6 +4,8 @@
 
     @if (session$ | async; as session) {
       <div class="d-flex align-items-center gap-3">
+        <a class="nav-link d-none d-md-inline" routerLink="/tickets">Tickets</a>
+        <a class="nav-link d-none d-md-inline" routerLink="/dashboard">Concepts</a>
         <span class="text-secondary d-none d-sm-inline">{{ session.fullName }}</span>
         <button class="btn btn-outline-secondary btn-sm" type="button" (click)="logout()">Sign out</button>
       </div>

@@ -1,0 +1,79 @@
+<section class="container py-4 py-md-5">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+    <div>
+      <p class="text-secondary mb-1">Ticket workspace</p>
+      <h1 class="h2 mb-0">Support tickets</h1>
+    </div>
+    <a class="btn btn-primary" routerLink="new">Create ticket</a>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body border-bottom">
+      <label class="form-label" for="status">Filter by status</label>
+      <select class="form-select filter" id="status" [formControl]="statusControl">
+        <option [ngValue]="null">All statuses</option>
+        @for (status of statuses; track status) {
+          <option [ngValue]="status">{{ status | ticketStatusLabel }}</option>
+        }
+      </select>
+    </div>
+
+    @if (store.state$ | async; as state) {
+      @if (state.loading) {
+        <div class="p-5 text-center" role="status">Loading tickets…</div>
+      } @else if (state.error) {
+        <div class="alert alert-danger m-3" role="alert">
+          {{ state.error }}
+          <button class="btn btn-link alert-link p-0 ms-1" type="button" (click)="store.refresh()">Retry</button>
+        </div>
+      } @else if (state.page; as page) {
+        @if (page.items.length === 0) {
+          <p class="p-5 text-center text-secondary mb-0">No tickets match this filter.</p>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Number</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Created</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (ticket of page.items; track ticket.id) {
+                  <tr>
+                    <td><a [routerLink]="[ticket.id]">{{ ticket.number }}</a></td>
+                    <td>{{ ticket.title }}</td>
+                    <td>{{ ticket.priority | ticketPriorityLabel }}</td>
+                    <td><span class="badge text-bg-light">{{ ticket.status | ticketStatusLabel }}</span></td>
+                    <td>{{ ticket.createdAtUtc | date: 'mediumDate' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+
+        <div class="d-flex justify-content-between align-items-center p-3 border-top">
+          <span class="text-secondary small">Page {{ page.pageNumber }} of {{ page.totalPages || 1 }}</span>
+          <div class="btn-group" aria-label="Ticket pages">
+            <button
+              class="btn btn-outline-secondary btn-sm"
+              type="button"
+              [disabled]="page.pageNumber <= 1"
+              (click)="store.setPage(page.pageNumber - 1)"
+            >Previous</button>
+            <button
+              class="btn btn-outline-secondary btn-sm"
+              type="button"
+              [disabled]="page.pageNumber >= page.totalPages"
+              (click)="store.setPage(page.pageNumber + 1)"
+            >Next</button>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</section>

@@ -1,0 +1,108 @@
+<section class="container py-4 py-md-5">
+  <a class="text-decoration-none" routerLink="/tickets">← Back to tickets</a>
+
+  @if (errorMessage(); as message) {
+    <div class="alert alert-danger mt-3" role="alert">
+      {{ message }}
+      @if (ticket()) {
+        <button class="btn btn-link alert-link p-0 ms-1" type="button" (click)="reload()">Reload</button>
+      }
+    </div>
+  }
+
+  @if (successMessage(); as message) {
+    <div class="alert alert-success mt-3" role="status">{{ message }}</div>
+  }
+
+  @if (loading()) {
+    <p class="mt-4" role="status">Loading ticket…</p>
+  } @else if (ticket(); as current) {
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mt-3 mb-4">
+      <div>
+        <p class="text-secondary mb-1">{{ current.number }}</p>
+        <h1 class="h2 mb-2">{{ current.title }}</h1>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge text-bg-light">{{ current.status | ticketStatusLabel }}</span>
+          <span class="badge text-bg-light">{{ current.priority | ticketPriorityLabel }}</span>
+        </div>
+      </div>
+      @if (canManage()) {
+        <div class="d-flex align-items-start gap-2">
+          <a class="btn btn-outline-primary" [routerLink]="['edit']">Edit</a>
+          @if (canDelete()) {
+            <button class="btn btn-outline-danger" type="button" [disabled]="actionRunning()" (click)="deleteTicket()">
+              Delete
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="detail-grid">
+      <article class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h5">Description</h2>
+          <p class="description mb-4">{{ current.description }}</p>
+
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Created</dt>
+            <dd class="col-sm-8">{{ current.createdAtUtc | date: 'medium' }}</dd>
+            <dt class="col-sm-4">Updated</dt>
+            <dd class="col-sm-8">{{ current.updatedAtUtc | date: 'medium' }}</dd>
+            <dt class="col-sm-4">Category ID</dt>
+            <dd class="col-sm-8 text-break">{{ current.categoryId }}</dd>
+          </dl>
+        </div>
+      </article>
+
+      <aside class="d-flex flex-column gap-3">
+        @if (canManage() && nextStatuses(current.status).length > 0) {
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <h2 class="h6">Change status</h2>
+              <div class="d-grid gap-2">
+                @for (status of nextStatuses(current.status); track status) {
+                  <button class="btn btn-outline-primary btn-sm" type="button" [disabled]="actionRunning()" (click)="changeStatus(status)">
+                    Move to {{ status | ticketStatusLabel }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        }
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h2 class="h6">Attach file</h2>
+            <p class="small text-secondary">PDF, PNG, JPG, JPEG, or TXT. Maximum 5 MB.</p>
+            <input
+              class="form-control form-control-sm"
+              type="file"
+              accept=".pdf,.png,.jpg,.jpeg,.txt"
+              [disabled]="actionRunning()"
+              (change)="upload($event)"
+            />
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <article class="card border-0 shadow-sm mt-3">
+      <div class="card-body p-4">
+        <h2 class="h5">Comments</h2>
+        @if (current.comments.length === 0) {
+          <p class="text-secondary mb-0">No comments yet.</p>
+        } @else {
+          <ul class="list-group list-group-flush">
+            @for (comment of current.comments; track comment.id) {
+              <li class="list-group-item px-0">
+                <p class="mb-1">{{ comment.body }}</p>
+                <small class="text-secondary">{{ comment.createdAtUtc | date: 'medium' }}</small>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </article>
+  }
+</section>

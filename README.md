@@ -43,10 +43,10 @@ The Domain project knows nothing about databases or HTTP. Application coordinate
 3. EF Core, SQL Server, repository, service layer, CRUD, pagination, and concurrency — complete.
 4. JWT, authorization, middleware, validation, Swagger, versioning, upload, and CORS — complete.
 5. Angular shell, routing, authentication, guards, interceptor, and RxJS state — complete.
-6. Ticket UI, reactive forms, performance, HTML/CSS, and error handling.
+6. Ticket UI, reactive forms, performance, HTML/CSS, and error handling — complete.
 7. SQL interview lab, Azure deployment design, Git workflows, coding round, and behavioral answers.
 
-Detailed work stops after each milestone as requested. Review [Milestone 1](docs/MILESTONE_01.md), [Milestone 2](docs/MILESTONE_02.md), [Milestone 3](docs/MILESTONE_03.md), [Milestone 4](docs/MILESTONE_04.md), and [Milestone 5](docs/MILESTONE_05.md).
+Detailed work stops after each milestone as requested. Review [Milestone 1](docs/MILESTONE_01.md), [Milestone 2](docs/MILESTONE_02.md), [Milestone 3](docs/MILESTONE_03.md), [Milestone 4](docs/MILESTONE_04.md), [Milestone 5](docs/MILESTONE_05.md), and [Milestone 6](docs/MILESTONE_06.md).
 
 ## Run the backend
 

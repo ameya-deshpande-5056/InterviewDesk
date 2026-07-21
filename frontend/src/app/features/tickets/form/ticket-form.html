@@ -1,0 +1,78 @@
+<section class="container py-4 py-md-5">
+  <div class="form-shell">
+    <a class="text-decoration-none" routerLink="/tickets">← Back to tickets</a>
+    <h1 class="h2 mt-3 mb-4">{{ editId() ? 'Edit ticket' : 'Create ticket' }}</h1>
+
+    @if (errorMessage(); as message) {
+      <div class="alert alert-danger" role="alert">{{ message }}</div>
+    }
+
+    @if (loading()) {
+      <p role="status">Loading form…</p>
+    } @else {
+      <form class="card border-0 shadow-sm" [formGroup]="ticketForm" (ngSubmit)="submit()" novalidate>
+        <div class="card-body p-4">
+          <div class="mb-3">
+            <label class="form-label" for="title">Title</label>
+            <input
+              appAutofocus
+              class="form-control"
+              id="title"
+              type="text"
+              maxlength="200"
+              formControlName="title"
+              [class.is-invalid]="ticketForm.controls.title.touched && ticketForm.controls.title.invalid"
+            />
+            <div class="invalid-feedback">Title is required and cannot exceed 200 characters.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="description">Description</label>
+            <textarea
+              class="form-control"
+              id="description"
+              rows="6"
+              maxlength="4000"
+              formControlName="description"
+              [class.is-invalid]="ticketForm.controls.description.touched && ticketForm.controls.description.invalid"
+            ></textarea>
+            <div class="invalid-feedback">Description is required and cannot exceed 4,000 characters.</div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="priority">Priority</label>
+              <select class="form-select" id="priority" formControlName="priority">
+                @for (priority of priorities; track priority) {
+                  <option [ngValue]="priority">{{ priority | ticketPriorityLabel }}</option>
+                }
+              </select>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="category">Category</label>
+              <select
+                class="form-select"
+                id="category"
+                formControlName="categoryId"
+                [class.is-invalid]="ticketForm.controls.categoryId.touched && ticketForm.controls.categoryId.invalid"
+              >
+                <option value="">Select a category</option>
+                @for (category of categories(); track category.id) {
+                  <option [value]="category.id">{{ category.name }}</option>
+                }
+              </select>
+              <div class="invalid-feedback">Select a category.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer bg-white d-flex justify-content-end gap-2 p-3">
+          <a class="btn btn-outline-secondary" routerLink="/tickets">Cancel</a>
+          <button class="btn btn-primary" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Saving…' : 'Save ticket' }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</section>

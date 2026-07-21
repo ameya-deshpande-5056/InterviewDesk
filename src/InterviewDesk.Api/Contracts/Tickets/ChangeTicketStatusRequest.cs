@@ -4,5 +4,5 @@ using InterviewDesk.Domain.Tickets;
 namespace InterviewDesk.Api.Contracts.Tickets;
 
 public sealed record ChangeTicketStatusRequest(
-    [property: EnumDataType(typeof(TicketStatus))] TicketStatus Status,
-    [property: Required] string? RowVersion);
+    [EnumDataType(typeof(TicketStatus))] TicketStatus Status,
+    [Required] string? RowVersion);

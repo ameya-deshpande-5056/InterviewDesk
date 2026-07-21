@@ -24,6 +24,10 @@ export class AuthService {
     return this.sessionSubject.value !== null;
   }
 
+  get currentSession(): AuthSession | null {
+    return this.sessionSubject.value;
+  }
+
   login(request: LoginRequest): Observable<AuthSession> {
     return this.http.post<AuthSession>(`${this.apiBaseUrl}/auth/login`, request).pipe(
       tap(session => {

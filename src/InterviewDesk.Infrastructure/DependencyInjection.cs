@@ -1,5 +1,6 @@
 using InterviewDesk.Application.Abstractions;
 using InterviewDesk.Application.Tickets;
+using InterviewDesk.Application.ReferenceData;
 using InterviewDesk.Infrastructure.Persistence;
 using InterviewDesk.Infrastructure.Tickets;
 using Microsoft.EntityFrameworkCore;
@@ -27,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork>(provider =>
             provider.GetRequiredService<InterviewDeskDbContext>());
         services.AddScoped<ITicketService, TicketService>();
+        services.AddScoped<IReferenceDataService, ReferenceDataService>();
         services.AddSingleton<ITicketNumberGenerator, TicketNumberGenerator>();
         services.AddSingleton(TimeProvider.System);
 
