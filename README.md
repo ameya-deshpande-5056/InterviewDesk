@@ -1,0 +1,60 @@
+# InterviewDesk
+
+InterviewDesk is a compact enterprise helpdesk ticketing system built specifically for .NET and Angular interview preparation.
+
+## Why helpdesk
+
+A ticket naturally connects users, roles, comments, attachments, status workflows, audit history, pagination, concurrency, reporting, and notifications. This covers more interview topics with fewer artificial features than employee CRUD.
+
+## Architecture
+
+```text
+Angular 22 SPA
+      |
+      | HTTPS / JSON / JWT
+      v
+ASP.NET Core API
+      |
+      v
+Application services
+      |
+      v
+Domain model
+      ^
+      |
+Infrastructure (EF Core, SQL Server, files, JWT)
+```
+
+Dependency direction:
+
+```text
+Api -> Application <- Infrastructure
+          |
+          v
+        Domain
+```
+
+The Domain project knows nothing about databases or HTTP. Application coordinates use cases. Infrastructure implements persistence and external concerns. API owns HTTP configuration and endpoints.
+
+## Milestones
+
+1. Solution foundation and architecture — complete.
+2. Domain model and C# fundamentals.
+3. EF Core, SQL Server, repository, service layer, CRUD, pagination, and concurrency.
+4. JWT, authorization, middleware, validation, Swagger, versioning, upload, and CORS.
+5. Angular shell, routing, authentication, guards, interceptor, and RxJS state.
+6. Ticket UI, reactive forms, performance, HTML/CSS, and error handling.
+7. SQL interview lab, Azure deployment design, Git workflows, coding round, and behavioral answers.
+
+Detailed work stops after each milestone as requested. Continue with Milestone 2 only after reviewing [Milestone 1](docs/MILESTONE_01.md).
+
+## Run Milestone 1
+
+Prerequisite: .NET SDK 10.0.302 or a compatible .NET 10 patch.
+
+```powershell
+dotnet restore
+dotnet run --project src/InterviewDesk.Api
+```
+
+Open the HTTP URL printed by ASP.NET Core and request `/api/health`.

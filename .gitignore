@@ -1,0 +1,10 @@
+.tools/
+.vs/
+.vscode/
+**/bin/
+**/obj/
+frontend/node_modules/
+frontend/dist/
+*.user
+*.suo
+.env

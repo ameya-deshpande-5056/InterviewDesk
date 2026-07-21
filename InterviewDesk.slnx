@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InterviewDesk.Api/InterviewDesk.Api.csproj" />
+    <Project Path="src/InterviewDesk.Application/InterviewDesk.Application.csproj" />
+    <Project Path="src/InterviewDesk.Domain/InterviewDesk.Domain.csproj" />
+    <Project Path="src/InterviewDesk.Infrastructure/InterviewDesk.Infrastructure.csproj" />
+  </Folder>
+</Solution>
