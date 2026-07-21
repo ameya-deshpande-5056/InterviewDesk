@@ -1,0 +1,36 @@
+<section class="container py-5">
+  @if (session$ | async; as session) {
+    <div class="mb-4">
+      <p class="text-secondary mb-1">Authenticated workspace</p>
+      <h1 class="h2 mb-2">Welcome, {{ session.fullName }}</h1>
+      <p class="text-secondary mb-0">The ticket workspace is added in Milestone 6.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-4">
+        <article class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h2 class="h5">Route guard</h2>
+            <p class="text-secondary mb-0">This lazy route is unavailable without a current session.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-4">
+        <article class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h2 class="h5">JWT interceptor</h2>
+            <p class="text-secondary mb-0">API requests receive the bearer token automatically.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-4">
+        <article class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h2 class="h5">RxJS state</h2>
+            <p class="text-secondary mb-0">A BehaviorSubject provides the latest session to new subscribers.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  }
+</section>

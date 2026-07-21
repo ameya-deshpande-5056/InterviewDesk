@@ -1,0 +1,21 @@
+:root {
+  --app-brand: #1f4b7a;
+  --app-page: #f4f7fa;
+  --app-text: #1b2733;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--app-page);
+  color: var(--app-text);
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}

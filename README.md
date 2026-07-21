@@ -42,11 +42,11 @@ The Domain project knows nothing about databases or HTTP. Application coordinate
 2. Domain model and C# fundamentals — complete.
 3. EF Core, SQL Server, repository, service layer, CRUD, pagination, and concurrency — complete.
 4. JWT, authorization, middleware, validation, Swagger, versioning, upload, and CORS — complete.
-5. Angular shell, routing, authentication, guards, interceptor, and RxJS state.
+5. Angular shell, routing, authentication, guards, interceptor, and RxJS state — complete.
 6. Ticket UI, reactive forms, performance, HTML/CSS, and error handling.
 7. SQL interview lab, Azure deployment design, Git workflows, coding round, and behavioral answers.
 
-Detailed work stops after each milestone as requested. Review [Milestone 1](docs/MILESTONE_01.md), [Milestone 2](docs/MILESTONE_02.md), [Milestone 3](docs/MILESTONE_03.md), and [Milestone 4](docs/MILESTONE_04.md).
+Detailed work stops after each milestone as requested. Review [Milestone 1](docs/MILESTONE_01.md), [Milestone 2](docs/MILESTONE_02.md), [Milestone 3](docs/MILESTONE_03.md), [Milestone 4](docs/MILESTONE_04.md), and [Milestone 5](docs/MILESTONE_05.md).
 
 ## Run the backend
 
@@ -61,3 +61,15 @@ dotnet run --project src/InterviewDesk.Api
 ```
 
 Run `database/002_demo_seed.sql` only for local practice. Open `/swagger`; log in with `admin@interviewdesk.local` / `Demo@12345`.
+
+## Run the frontend
+
+Prerequisite: Node 24.15 or newer within Angular 22's supported range.
+
+```powershell
+cd frontend
+npm install
+npm start
+```
+
+Open `http://localhost:4200` while the API is running at `http://localhost:5135`.

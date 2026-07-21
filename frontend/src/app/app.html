@@ -1,0 +1,16 @@
+<header class="border-bottom bg-white shadow-sm">
+  <nav class="container d-flex align-items-center justify-content-between py-3" aria-label="Primary navigation">
+    <a class="brand text-decoration-none" routerLink="/">InterviewDesk</a>
+
+    @if (session$ | async; as session) {
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-secondary d-none d-sm-inline">{{ session.fullName }}</span>
+        <button class="btn btn-outline-secondary btn-sm" type="button" (click)="logout()">Sign out</button>
+      </div>
+    }
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>

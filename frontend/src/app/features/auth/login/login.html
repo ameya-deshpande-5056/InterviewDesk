@@ -1,0 +1,45 @@
+<section class="login-page container py-5">
+  <div class="login-card card border-0 shadow-sm">
+    <div class="card-body p-4 p-sm-5">
+      <p class="eyebrow mb-2">Enterprise helpdesk</p>
+      <h1 class="h3 mb-2">Sign in to InterviewDesk</h1>
+      <p class="text-secondary mb-4">Use the local administrator account from Milestone 4.</p>
+
+      @if (errorMessage(); as message) {
+        <div class="alert alert-danger" role="alert">{{ message }}</div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="email">Email address</label>
+          <input
+            class="form-control"
+            id="email"
+            type="email"
+            autocomplete="username"
+            formControlName="email"
+            [class.is-invalid]="loginForm.controls.email.touched && loginForm.controls.email.invalid"
+          />
+          <div class="invalid-feedback">Enter a valid email address.</div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="password">Password</label>
+          <input
+            class="form-control"
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            formControlName="password"
+            [class.is-invalid]="loginForm.controls.password.touched && loginForm.controls.password.invalid"
+          />
+          <div class="invalid-feedback">Password must contain 8–128 characters.</div>
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit" [disabled]="loading()">
+          {{ loading() ? 'Signing in…' : 'Sign in' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
