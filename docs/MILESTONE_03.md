@@ -2,7 +2,7 @@
 
 ## Objective
 
-Persist the domain model in SQL Server and expose ticket CRUD without leaking EF Core entities into HTTP. This milestone adds EF Core 10, a migration, repository and service boundaries, DI registration, pagination, validation, async queries, indexes, relationships, transactions, and optimistic concurrency.
+Persist the domain model in SQL Server and expose ticket CRUD without leaking EF Core entities into HTTP. This milestone adds EF Core 9, a migration, repository and service boundaries, DI registration, pagination, validation, async queries, indexes, relationships, transactions, and optimistic concurrency.
 
 ## Interview answer first
 
@@ -308,7 +308,7 @@ context.Tickets
 
 - EF migration and model snapshot under `Persistence/Migrations`.
 - Reviewed idempotent SQL script: `database/001_initial_schema.sql`.
-- Local EF tool manifest pins `dotnet-ef` 10.0.10.
+- Local EF tool manifest pins `dotnet-ef` 9.0.18.
 
 ## Git checkpoint
 

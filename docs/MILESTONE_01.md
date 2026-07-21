@@ -27,7 +27,7 @@ Choose the smallest useful enterprise domain, establish dependency boundaries, p
 
 ### `global.json`
 
-- `version` pins .NET SDK 10.0.302 for repeatable builds.
+- `version` pins .NET SDK 9.0.304 for repeatable builds.
 - `rollForward: latestPatch` allows only a compatible patch SDK when appropriate; it does not silently jump to another feature band or major version.
 
 ### `Program.cs`

@@ -22,6 +22,7 @@ public static class DependencyInjection
                 sqlServer.EnableRetryOnFailure()));
 
         services.AddScoped<ITicketRepository, TicketRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IReferenceDataRepository, ReferenceDataRepository>();
         services.AddScoped<IUnitOfWork>(provider =>
             provider.GetRequiredService<InterviewDeskDbContext>());

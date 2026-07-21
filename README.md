@@ -41,22 +41,23 @@ The Domain project knows nothing about databases or HTTP. Application coordinate
 1. Solution foundation and architecture — complete.
 2. Domain model and C# fundamentals — complete.
 3. EF Core, SQL Server, repository, service layer, CRUD, pagination, and concurrency — complete.
-4. JWT, authorization, middleware, validation, Swagger, versioning, upload, and CORS.
+4. JWT, authorization, middleware, validation, Swagger, versioning, upload, and CORS — complete.
 5. Angular shell, routing, authentication, guards, interceptor, and RxJS state.
 6. Ticket UI, reactive forms, performance, HTML/CSS, and error handling.
 7. SQL interview lab, Azure deployment design, Git workflows, coding round, and behavioral answers.
 
-Detailed work stops after each milestone as requested. Review [Milestone 1](docs/MILESTONE_01.md), [Milestone 2](docs/MILESTONE_02.md), and [Milestone 3](docs/MILESTONE_03.md).
+Detailed work stops after each milestone as requested. Review [Milestone 1](docs/MILESTONE_01.md), [Milestone 2](docs/MILESTONE_02.md), [Milestone 3](docs/MILESTONE_03.md), and [Milestone 4](docs/MILESTONE_04.md).
 
 ## Run the backend
 
-Prerequisite: .NET SDK 10.0.302 or a compatible .NET 10 patch.
+Prerequisite: .NET SDK 9.0.304 or a compatible .NET 9 patch.
 
 ```powershell
 dotnet restore
 dotnet tool restore
 dotnet ef database update --project src/InterviewDesk.Infrastructure --startup-project src/InterviewDesk.Api
+$env:Jwt__SigningKey = "replace-with-at-least-32-random-characters"
 dotnet run --project src/InterviewDesk.Api
 ```
 
-Open the HTTP URL printed by ASP.NET Core and request `/api/health`.
+Run `database/002_demo_seed.sql` only for local practice. Open `/swagger`; log in with `admin@interviewdesk.local` / `Demo@12345`.

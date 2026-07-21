@@ -1,13 +1,18 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
+using Asp.Versioning;
 using InterviewDesk.Api.Contracts.Tickets;
 using InterviewDesk.Application.Abstractions;
 using InterviewDesk.Application.Common;
 using InterviewDesk.Application.Tickets;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace InterviewDesk.Api.Controllers;
 
 [ApiController]
+[ApiVersion(1.0)]
+[Authorize]
 [Route("api/tickets")]
 public sealed class TicketsController : ControllerBase
 {
@@ -55,13 +60,14 @@ public sealed class TicketsController : ControllerBase
                 request.Description,
                 request.Priority,
                 request.CategoryId,
-                request.CreatedByUserId),
+                GetUserId()),
             cancellationToken);
 
         return CreatedAtAction(nameof(GetById), new { id = ticket.Id }, ticket);
     }
 
     [HttpPut("{id:guid}")]
+    [Authorize(Roles = "SupportAgent,Administrator")]
     [ProducesResponseType<TicketDetails>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
@@ -85,6 +91,7 @@ public sealed class TicketsController : ControllerBase
     }
 
     [HttpPatch("{id:guid}/status")]
+    [Authorize(Roles = "SupportAgent,Administrator")]
     [ProducesResponseType<TicketDetails>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
@@ -102,6 +109,7 @@ public sealed class TicketsController : ControllerBase
     }
 
     [HttpDelete("{id:guid}")]
+    [Authorize(Roles = "Administrator")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
@@ -114,5 +122,12 @@ public sealed class TicketsController : ControllerBase
         return await _ticketService.DeleteAsync(id, rowVersion, cancellationToken)
             ? NoContent()
             : NotFound();
+    }
+
+    private Guid GetUserId()
+    {
+        return Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId)
+            ? userId
+            : throw new InvalidOperationException("The authenticated user identifier is invalid.");
     }
 }

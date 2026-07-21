@@ -156,7 +156,7 @@ IF NOT EXISTS (
 )
 BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
-    VALUES (N'20260721073557_InitialCreate', N'10.0.10');
+    VALUES (N'20260721073557_InitialCreate', N'9.0.18');
 END;
 
 COMMIT;
